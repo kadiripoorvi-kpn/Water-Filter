@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Rescue — Build the Best Filter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="welcome" class="screen welcome-screen">
+      <div class="eyebrow">STEM FIELD LAB · SIMULATION</div>
+      <h1>WATER <span>RESCUE</span></h1>
+      <p class="tagline">Can you make contaminated water cleaner?</p>
+      <div class="intro-card">
+        <div class="drop">💧</div>
+        <p>A community has water with visible impurities. Design a simple filter, test it, observe what happened, and improve your design.</p>
+      </div>
+      <p class="safety">This is a scientific simulation. Filtered results are <strong>not certified safe to drink</strong>. Real drinking-water treatment needs appropriate testing and treatment methods.</p>
+      <button id="startBtn" class="primary">Start experiment <span>→</span></button>
+    </section>
+
+    <section id="lab" class="screen lab-screen hidden">
+      <header>
+        <div><div class="eyebrow">STEM FIELD LAB · SAMPLE A</div><h1>WATER <span>RESCUE</span></h1></div>
+        <div class="header-right"><div class="attempt-pill">EXPERIMENTS <b id="attemptCount">0</b></div><button id="resetBtn" class="text-button">Restart</button></div>
+      </header>
+      <div class="mission"><span>●</span><div><b>MISSION: MUDDY WATER</b><small>High simulated suspended particles. Build a filter to improve clarity.</small></div><div class="mission-stats"><span>BEFORE</span><b>Clarity 30%</b></div></div>
+
+      <div class="lab-grid">
+        <section class="sample-panel panel">
+          <div class="panel-title"><span>01</span> WATER SAMPLE</div>
+          <div class="beaker-area">
+            <div class="beaker-label">CONTAMINATED WATER</div>
+            <div id="sourceBeaker" class="beaker muddy"><div class="particles"></div><div class="water-level"></div></div>
+            <div class="arrow">↓</div>
+            <div class="beaker-label">SIMULATED RESULT</div>
+            <div id="resultBeaker" class="beaker empty"><div class="particles"></div><div class="water-level"></div></div>
+          </div>
+          <div id="waterCaption" class="water-caption">Muddy water with visible particles</div>
+        </section>
+
+        <section class="filter-panel panel">
+          <div class="panel-title"><span>02</span> YOUR FILTER <small>Top → bottom</small></div>
+          <div id="filterTower" class="filter-tower">
+            <div class="filter-top">POUR HERE <i>↓</i></div>
+            <div id="layerList" class="layer-list"><div class="empty-state">Choose materials to build<br>your filter</div></div>
+            <div class="filter-bottom">COLLECTION VIAL</div>
+          </div>
+          <div class="filter-actions"><button id="clearBtn" class="secondary">Clear filter</button><button id="testBtn" class="primary" disabled>Test filter <span>→</span></button></div>
+        </section>
+
+        <aside class="materials-panel panel">
+          <div class="panel-title"><span>03</span> MATERIALS <small>Click to add</small></div>
+          <div id="materials" class="material-list"></div>
+          <div id="discovery" class="discovery"><div class="discovery-icon">✦</div><div><b>Material discovery</b><p>Click a material to inspect it. Then use it in your filter.</p></div></div>
+        </aside>
+      </div>
+
+      <section class="bottom-grid">
+        <section id="results" class="panel result-panel">
+          <div class="panel-title"><span>04</span> TEST RESULTS</div>
+          <div id="resultsContent" class="results-placeholder">Your results will appear here after you test a filter.</div>
+        </section>
+        <section class="panel log-panel">
+          <div class="panel-title"><span>05</span> EXPERIMENT LOG</div>
+          <div id="experimentLog" class="log-empty">No tests yet. Your first design is waiting.</div>
+        </section>
+      </section>
+      <p class="footer-note">SIMULATION ONLY · Filtration can improve visible water quality, but does not establish that water is safe to drink.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
